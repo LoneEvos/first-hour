@@ -14,7 +14,8 @@ export default ({ SAMPLES, findPayment, decide, heldCents }) => {
     THEME: "#8c3b16",
     CTA: "Ask for a hold",
     HEADLINE: "Ask us to hold money <br>a scammer took.",
-    LEAD: "If it is still in a Pennyreed account, we stop it from leaving. If part of it is gone, we tell you how much.",
+    LEAD: "If the money is still in a Pennyreed account, we'll stop it from leaving. If some of it is gone, we'll tell you how much.",
+    NEVER: "It's free, and we'll never ask you for a password, PIN or code. We can't tell you who owns an account.",
     WHAT_LINK: "What can happen",
     WHAT_HEADING: "What can happen to the money",
     WHAT: `<ul class="outcomes">${outcomes.map(({ amount, reference, share, outcome, summary }) => `
@@ -35,6 +36,6 @@ export default ({ SAMPLES, findPayment, decide, heldCents }) => {
       ["Is this a real payment app?", "No. Pennyreed is made up for a demo. No money moves, and nobody reads what you type in the form."],
     ],
     CLOSING_HEADING: "It may still be here. <br>Ask us to hold it.",
-    CLOSING: "The reference, the exact amount and the date are all we need to find the payment.",
+    CLOSING: "We can find the payment with the reference, the exact amount and the date.",
   };
 };

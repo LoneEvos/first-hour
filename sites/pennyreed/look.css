@@ -71,6 +71,7 @@
 .closing .wrap { padding-bottom: calc(var(--s-900) + 10rem); }
 .closing .art { position: absolute; inset: auto 0 0; height: 10rem; }
 .closing .coin { border-radius: 0; }
+.never { text-wrap: balance; }
 .window .art { overflow: clip; }
 .window .stack { left: -1%; right: -1%; grid-auto-rows: minmax(5rem, 1fr); }
 .window :is(.left, .lost) { bottom: var(--s-200); }
