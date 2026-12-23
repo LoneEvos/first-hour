@@ -15,6 +15,8 @@
 
   --r-md: .5rem;
   --r-lg: 1rem;
+  /* White cards on a tinted section: a soft edge and a little lift, instead of an outline. */
+  --shadow-card: 0 0 0 1px oklch(0 0 0 / .06), 0 1px 2px -1px oklch(0 0 0 / .06), 0 2px 4px 0 oklch(0 0 0 / .04);
 
   --curve: cubic-bezier(.22, 1, .36, 1);
   --quick: 200ms;
@@ -75,7 +77,9 @@ summary::-webkit-details-marker { display: none; }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: var(--s-50); }
 [tabindex="-1"]:focus { outline: none; }
 .wrap { width: min(110rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
-.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; }
+/* Lines 2px thick, to match the medium and semibold words beside them. The stroke is on the icons' own
+   grid of 256, so it grows with the text. */
+.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; stroke: currentColor; stroke-width: 5.33; }
 .caret { transition: transform var(--quick) var(--curve); }
 details[open] > summary > .caret { transform: rotate(180deg); }
 .hint { color: var(--soft); }
@@ -181,7 +185,7 @@ noscript p { margin-bottom: var(--s-200); }
 /* The answer */
 .result { display: grid; gap: var(--s-75); }
 .result h2 { display: flex; align-items: center; gap: var(--s-75); font-variant-numeric: tabular-nums; }
-.result .icon { padding: var(--s-50); color: var(--white); background: var(--brand); border-radius: var(--s-75); }
+.result .icon { stroke-width: 16; padding: var(--s-50); color: var(--white); background: var(--brand); border-radius: var(--s-75); }
 .result p { max-width: 62ch; }
 .result .buttons { margin-top: var(--s-100); }
 @container (min-width: 64rem) { .result { grid-template-columns: 1fr auto; column-gap: var(--s-600); } .result .buttons { grid-area: 1 / 2 / 3; align-self: center; margin: 0; } }
@@ -210,7 +214,7 @@ noscript p { margin-bottom: var(--s-200); }
 .assistant-intro .title-2 { max-width: 56ch; margin-bottom: var(--s-100); }
 .assistant-intro div > .body-3 { max-width: 62ch; }
 @media (min-width: 60rem) { .assistant-intro { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-.demo { display: grid; gap: var(--s-100); justify-items: start; padding: var(--s-300); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.demo { display: grid; gap: var(--s-100); justify-items: start; padding: var(--s-300); background: var(--white); border: 1px solid transparent; border-radius: var(--r-lg); box-shadow: var(--shadow-card); }
 #assistant-status { margin-block: var(--s-500) var(--s-100); }
 
 /* Questions */
@@ -264,8 +268,9 @@ noscript p { margin-bottom: var(--s-200); }
   --ns-radius: .5rem;
   padding: var(--s-300);
   background: var(--white);
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
 }
 .assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--s-200); margin-top: var(--s-200); }
 #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 37.5rem; }

@@ -21,6 +21,8 @@
 
   --r-md: .5rem;
   --r-lg: 1rem;
+  /* White cards on a tinted section: a soft edge and a little lift, instead of an outline. */
+  --shadow-card: 0 0 0 1px oklch(0 0 0 / .06), 0 1px 2px -1px oklch(0 0 0 / .06), 0 2px 4px 0 oklch(0 0 0 / .04);
 
   --curve: cubic-bezier(.22, 1, .36, 1);
   --quick: 200ms;
@@ -86,7 +88,9 @@ summary::-webkit-details-marker { display: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: var(--s-50); }
 h2:focus, h3:focus { outline: none; }
 .wrap { width: min(110rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
-.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; }
+/* Lines 2px thick, to match the medium and semibold words beside them. The stroke is on the icons' own
+   grid of 256, so it grows with the text. */
+.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; stroke: currentColor; stroke-width: 5.33; }
 .caret { transition: transform var(--quick) var(--curve); }
 details[open] > summary > .caret { transform: rotate(180deg); }
 summary { transition: background-color var(--quick) var(--curve), opacity var(--quick) var(--curve); }
@@ -117,6 +121,10 @@ mark.lit { animation-name: arrive; }
 @media (hover: hover) { .button.quiet:hover { background: rgb(19 18 9 / .08); } }
 .button.text { color: var(--ink); background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
 @media (hover: hover) { .button.text:hover { background: rgb(19 18 9 / .08); } }
+/* Icons beside 1rem words are smaller, and their side gets 2px less room, so the words look centered. */
+:is(.button, .keep) .icon { width: 1.25rem; height: 1.25rem; stroke-width: 9.6; }
+.button:has(> .icon) { padding-left: calc(var(--s-100) - 2px); }
+.button:has(> .after) { padding-inline: var(--s-100) calc(var(--s-100) - 2px); }
 .buttons { display: flex; flex-wrap: wrap; gap: var(--s-75); }
 .skip { position: absolute; z-index: 30; top: var(--s-75); left: var(--s-75); transform: translateY(-200%); }
 .skip:focus { transform: none; outline-color: var(--yellow); }
@@ -375,7 +383,7 @@ textarea { resize: vertical; }
 .assistant-intro .title-2 { max-width: 56ch; margin-bottom: var(--s-100); }
 .assistant-intro div > .body-3 { max-width: 62ch; }
 @media (min-width: 60rem) { .assistant-intro { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-.demo { display: grid; gap: var(--s-100); justify-items: start; padding: var(--s-300); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.demo { display: grid; gap: var(--s-100); justify-items: start; padding: var(--s-300); background: var(--white); border: 1px solid transparent; border-radius: var(--r-lg); box-shadow: var(--shadow-card); }
 #assistant-status { margin-block: var(--s-500) var(--s-100); }
 
 /* The second scam */
@@ -427,8 +435,9 @@ textarea { resize: vertical; }
   --ns-radius: .5rem;
   padding: var(--s-300);
   background: var(--white);
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
 }
 .assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--s-200); margin-top: var(--s-200); }
 #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 37.5rem; }

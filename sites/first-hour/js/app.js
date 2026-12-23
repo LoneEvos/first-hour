@@ -183,7 +183,7 @@ class Page {
 
   cardBody(step) {
     const body = h("div", { className: "step-body" }, h("p", { className: "find title-2", textContent: step.find }));
-    if (step.link) body.append(h("a", { className: "button button-md quiet", href: step.link.url, target: "_blank", rel: "noopener" }, step.link.label, icon("arrow-square-out")));
+    if (step.link) body.append(h("a", { className: "button button-md quiet", href: step.link.url, target: "_blank", rel: "noopener" }, step.link.label, icon("arrow-square-out", "after")));
     if (step.say) {
       body.append(h("div", { className: "say" }, h("h3", { className: "body-1", textContent: "Say this" }), h("p", { className: "hint body-6", textContent: "Tap a line once you've said it, so you don't lose your place." })), h("ol", { className: "words" }), this.fillButton());
     }
