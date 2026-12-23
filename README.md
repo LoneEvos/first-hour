@@ -38,7 +38,7 @@ AI key in the chat's settings, and send: `Ask Pennyreed to hold the $1,800.00 pa
 after a scam payment, how to find them safely, what to ask for, and where to report next. It knows seven ways
 of paying and names its official source. It never shares a person's case. If your site uses the challenge's
 kit, add `https://first-hour-help.pages.dev/first_hour` to your agent's `tools` and
-`https://first-hour-help.pages.dev` to `allowed_peers`.
+`https://first-hour-help.pages.dev` to `allowed_peers`. The first address is for agents. In a browser, it opens this page.
 
 **Copy the parts.** Plain JavaScript files, without a framework:
 

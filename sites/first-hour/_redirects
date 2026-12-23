@@ -1,0 +1,2 @@
+# /first_hour is an address for other sites' agents, which never open it as a page. A person who does gets the instructions.
+/first_hour https://github.com/LoneEvos/first-hour#use-it-in-your-own-site 302
