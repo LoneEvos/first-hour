@@ -15,7 +15,7 @@
   --hover: rgb(140 59 22 / .1);
 }
 .mark .turns { stroke: #eeb08c; stroke-width: 1.5; }
-.brand:hover .turns { transform: scaleX(.86); }
+@media (hover: hover) { .brand:hover .turns { transform: scaleX(.86); } }
 
 /* The words across the top, the form under them in one line, and both resting on the coin */
 .hero { grid-template: "copy" auto "card" auto "rest" minmax(4rem, 1fr) / minmax(0, 1fr); padding-inline: max(var(--gutter), 50% - 55rem); }

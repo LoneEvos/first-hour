@@ -15,7 +15,7 @@
   --wash: #dff0cc;
   --hover: rgb(20 89 58 / .1);
 }
-.brand:hover .turns { transform: scale(.82); }
+@media (hover: hover) { .brand:hover .turns { transform: scale(.82); } }
 /* The longer name needs the room on more phones. */
 @media (max-width: 28rem) { .bar .button { display: none; } .menu-toggle { margin-left: auto; } }
 .window .mark { fill: var(--white); }
@@ -28,7 +28,7 @@
 .hero .art { grid-area: map; margin-block: var(--s-300) var(--s-500); }
 .missing { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "map"; }
 .missing .button, .closing .button { color: var(--ink); background: var(--white); border-color: var(--white); }
-.missing .button:hover, .closing .button:hover { background: var(--fern); }
+@media (hover: hover) { .missing .button:hover, .closing .button:hover { background: var(--fern); } }
 .missing :focus-visible, .closing :focus-visible { outline-color: var(--fern); }
 @media (max-height: 46rem) and (min-width: 56.01rem) and (min-aspect-ratio: 1/1) {
   .hero-copy { padding-top: var(--s-800); gap: var(--s-200); }
@@ -89,5 +89,5 @@
 
 .closing .art { position: absolute; left: 55%; width: 38%; top: 28%; height: 48%; }
 .window .art { margin: var(--s-300) max(var(--s-300), 50% - 20rem) var(--s-500); }
-@media (forced-colors: active) { .stop i { border-color: CanvasText; } }
+@media (forced-colors: active) { .stop i { border-color: CanvasText; } .route li::before { border: 2px solid CanvasText; } }
 @media print { .art { display: none; } }
