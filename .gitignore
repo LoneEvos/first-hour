@@ -1,0 +1,6 @@
+dist/
+dist-live/
+.claude/
+.wrangler/
+node_modules/
+submission/

@@ -1,0 +1,12 @@
+{
+  "local": {
+    "FIRST_HOUR_ORIGIN": "http://127.0.0.1:8080",
+    "BANK_ORIGIN": "http://localhost:8081",
+    "APP_ORIGIN": "http://[::1]:8083"
+  },
+  "live": {
+    "FIRST_HOUR_ORIGIN": "https://first-hour-help.pages.dev",
+    "BANK_ORIGIN": "https://fernhollow-bank-demo.pages.dev",
+    "APP_ORIGIN": "https://pennyreed-demo.pages.dev"
+  }
+}

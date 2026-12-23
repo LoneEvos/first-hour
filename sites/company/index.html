@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{NAME}}: report a scam payment (demo)</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{NAME}}, a made up company for a demo">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="js/shell.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip button button-md" href="#report">Skip to the form</a>
+  <p class="made-up body-4">This company is made up for a demo. <span>No real money or accounts.</span></p>
+
+  <header class="site-header">
+    <nav class="bar" aria-label="Main">
+      <a class="brand title-3" href="./">{{MARK}}{{NAME}}</a>
+      <ul class="bar-links title-4">
+        <li><a href="#what">{{WHAT_LINK}}</a></li>
+        <li><a href="#assistant">The assistant</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+      <a class="button button-sm" href="#report">{{CTA}}</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    </nav>
+    <div id="menu" class="menu" inert>
+      <ul class="heading-4">
+        <li><a href="#what">{{WHAT_LINK}}</a></li>
+        <li><a href="#assistant">The assistant</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="start-heading">
+      <div class="hero-copy">
+        <h1 id="start-heading" class="heading-1">{{HEADLINE}}</h1>
+        <div class="hero-words">
+          <p class="title-1">{{LEAD}}</p>
+          <p class="never body-5">No fee, and no password, PIN or code. We never say who owns an account.</p>
+        </div>
+      </div>
+      <div id="report" class="card">
+        <div class="ask">
+          <div class="card-top">
+            <div>
+              <h2 class="heading-6">Which payment was it?</h2>
+              <p id="try-hint" class="hint body-6" role="status">Pick a sample payment, then use any name and email. Nothing you type in the form leaves this page.</p>
+            </div>
+            <div class="tries" role="group" aria-label="Sample payments">{{SAMPLES}}</div>
+          </div>
+          <noscript><p class="error body-4">The form needs JavaScript.</p></noscript>
+          {{FORM}}
+        </div>
+        <div class="done" hidden></div>
+      </div>
+      <div class="art" aria-hidden="true">{{ART}}</div>
+    </section>
+
+    <section id="what" class="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <h2 id="what-heading" class="heading-2">{{WHAT_HEADING}}</h2>
+        {{WHAT}}
+      </div>
+    </section>
+
+    <section class="wrap tagline" aria-label="Why we do this">
+      <p class="heading-2" data-reveal>{{TAGLINE}}</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <div class="assistant-intro">
+          <div>
+            <h2 id="assistant-heading" class="heading-2">Ask {{NAME}}</h2>
+            <p class="title-2">The assistant can explain what we need and put a payment in the form. It never sends the form. You do.</p>
+            <p class="body-3"><strong>The form works without it.</strong> It uses an AI provider you choose, with your own key, and your chat messages go to that provider.</p>
+          </div>
+          <div class="demo">
+            <h3 class="heading-6">See two sites work together</h3>
+            <p class="body-3">This company was made for First Hour, which helps people right after a scam. Its guide can ask our agent for you, once you approve it.</p>
+            <a class="button button-md quiet" href="{{FIRST_HOUR_ORIGIN}}/">Open First Hour</a>
+          </div>
+        </div>
+        <p id="assistant-status" class="body-5" role="status">Connecting the assistant… If this message stays, it could not load. The form still works.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="settings"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" class="wrap questions" aria-labelledby="questions-heading">
+      <h2 id="questions-heading" class="heading-2">Questions people ask</h2>
+      <div class="faq">{{QUESTIONS}}
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-heading">
+      <div class="wrap">
+        <h2 id="closing-heading" class="heading-1">{{CLOSING_HEADING}}</h2>
+        <p class="title-1">{{CLOSING}}</p>
+        <a class="button button-lg" href="#report">{{CTA}}</a>
+      </div>
+      <div class="art" aria-hidden="true">{{END_ART}}</div>
+    </section>
+  </main>
+
+  <footer class="wrap footer body-6">
+    <p>{{NAME}} is made up for a demo of <a href="{{FIRST_HOUR_ORIGIN}}/">First Hour</a>. It holds no accounts and moves no money.</p>
+    <ul>
+      <li><a href="about.html#privacy">Privacy</a></li>
+      <li><a href="about.html#terms">Terms</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

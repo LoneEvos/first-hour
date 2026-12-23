@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Privacy and terms: {{NAME}} (demo)</title>
+  <meta name="description" content="What this demo does with what you type, and what it is not.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip button button-md" href="#privacy">Skip to the text</a>
+  <p class="made-up body-4">This company is made up for a demo. <span>No real money or accounts.</span></p>
+  <header class="site-header">
+    <nav class="bar" aria-label="Main">
+      <a class="brand title-3" href="./">{{MARK}}{{NAME}}</a>
+      <a class="button button-sm" href="./#report">{{CTA}}</a>
+    </nav>
+  </header>
+  <main class="wrap doc body-3">
+    <h1 class="heading-2">Privacy and terms</h1>
+    <p class="title-1">{{NAME}} is not a real company. It was made to show how First Hour can work with a company's own agent.</p>
+    <h2 id="privacy" class="heading-5">Privacy</h2>
+    <h3 class="heading-6">The form</h3>
+    <p>The form checks what you type inside your browser. It isn't sent or saved, and it is gone when you close the page.</p>
+    <h3 class="heading-6">When First Hour opens our window</h3>
+    <p>We get the payment's reference, amount and date from First Hour. You type your name and contact in our window. First Hour gets back only our reference and what we did.</p>
+    <h3 class="heading-6">If you use the assistant</h3>
+    <p>It runs in your browser with an AI provider you choose and your own key. Your key is saved in this browser and goes only to that provider. Your chat messages go there too, under that provider's own privacy terms.</p>
+    <h3 class="heading-6">What we don't use</h3>
+    <p>There are no cookies, analytics or ads, and no scripts or fonts from other companies. The company that hosts these pages can see ordinary visit details, such as your IP address, as with any website.</p>
+    <h2 id="terms" class="heading-5">Terms</h2>
+    <p>Don't use this site for a real payment. It holds no accounts, moves no money and can't stop a transfer. The references it gives you mean nothing outside this demo.</p>
+    <p>If you were scammed, <a href="{{FIRST_HOUR_ORIGIN}}/">First Hour</a> shows you who to contact and what to say.</p>
+    <p>The assistant uses AI and can be wrong. Your AI provider's terms and charges are between you and that provider.</p>
+    <p><a class="button button-md" href="./#report">{{CTA}}</a></p>
+  </main>
+  <footer class="wrap footer body-6">
+    <ul>
+      <li><a href="./">{{NAME}}</a></li>
+      <li><a href="{{FIRST_HOUR_ORIGIN}}/">First Hour</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

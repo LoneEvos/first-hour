@@ -1,0 +1,16 @@
+{
+  "name": "first-hour",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs local",
+    "build:live": "node build.mjs live",
+    "deploy": "npx wrangler@4 pages deploy dist-live/fernhollow-bank --project-name fernhollow-bank-demo --branch main && npx wrangler@4 pages deploy dist-live/pennyreed --project-name pennyreed-demo --branch main && npx wrangler@4 pages deploy dist-live/first-hour --project-name first-hour-help --branch main",
+    "start": "node start.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "flow": "node tests/flow.mjs",
+    "check": "node official/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site"
+  }
+}

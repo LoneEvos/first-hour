@@ -1,0 +1,86 @@
+{
+  "brand": "First Hour guide",
+  "networks": [
+    {
+      "name": "first_hour",
+      "front_man": "first_hour_guide",
+      "hocon": "./first_hour.network.json",
+      "description": "Get help right after a scam: who to contact first, what to say, and asking a company's agent to hold the money.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "I sent $900 from my bank's app to a scammer an hour ago. What do I do first?",
+        "What should I say when I call my bank?",
+        "Read what I pasted and fill in the details.",
+        "Ask Pennyreed to hold the $1,800.00 payment, reference TR-48213.",
+        "Someone says they can get my money back for a $200 fee. Is that real?",
+        "Can you call my bank for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "{{BANK_ORIGIN}}",
+    "{{APP_ORIGIN}}"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the two demo companies in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "first_hour",
+    "front_man": "first_hour_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#131209"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "first_hour",
+        "front_man": "first_hour_guide",
+        "aliases": [
+          "first_hour",
+          "first_hour_guide"
+        ],
+        "url": "first_hour"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_case",
+      "get_first_steps",
+      "suggest_facts",
+      "show_step",
+      "save_reference",
+      "read_pasted_text",
+      "clear_case"
+    ]
+  }
+}

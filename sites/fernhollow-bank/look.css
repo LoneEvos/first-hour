@@ -1,0 +1,93 @@
+/* Fernhollow Bank. A hollow is a small valley, so the one texture is a contour map (map.svg).
+   Pale fern has one meaning: your report has got this far. */
+:root {
+  --field: #11402b;
+  --on-field: #ffffff;
+  --headline: linear-gradient(90deg, #ffffff, rgb(255 255 255 / .62));
+  --fern: #cbeb9f;
+  --brand: #14593a;
+  --brand-raised: #1d6e4a;
+  --ink: #0f1f17;
+  --soft: #4a5a50;
+  --control: #7b8a80;
+  --line: #d6ded8;
+  --paper: #f0f5f0;
+  --wash: #dff0cc;
+  --hover: rgb(20 89 58 / .1);
+}
+.brand:hover .turns { transform: scale(.82); }
+/* The longer name needs the room on more phones. */
+@media (max-width: 28rem) { .bar .button { display: none; } .menu-toggle { margin-left: auto; } }
+.window .mark { fill: var(--white); }
+.window .mark .turns { stroke: var(--field); }
+
+/* Words above the map on the left, the form on the right */
+.hero { grid-template: "copy card" auto "map card" minmax(12rem, 1fr) / minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--s-700); padding-inline: max(var(--gutter), 50% - 55rem); }
+.hero-copy { position: relative; z-index: 1; grid-area: copy; display: grid; gap: var(--s-300); padding-top: calc(var(--s-900) + var(--s-300)); }
+.hero .card { grid-area: card; align-self: start; margin-block: calc(var(--s-900) + var(--s-300)) var(--s-300); }
+.hero .art { grid-area: map; margin-block: var(--s-300) var(--s-500); }
+.missing { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "map"; }
+.missing .button, .closing .button { color: var(--ink); background: var(--white); border-color: var(--white); }
+.missing .button:hover, .closing .button:hover { background: var(--fern); }
+.missing :focus-visible, .closing :focus-visible { outline-color: var(--fern); }
+@media (max-height: 46rem) and (min-width: 56.01rem) and (min-aspect-ratio: 1/1) {
+  .hero-copy { padding-top: var(--s-800); gap: var(--s-200); }
+  .hero .card { margin-block: var(--s-800) var(--s-200); }
+  .hero .art { margin-block: var(--s-200) var(--s-400); }
+}
+@media (max-width: 64rem) { .hero { column-gap: var(--s-400); } }
+@media (max-width: 56rem), (max-aspect-ratio: 1/1) {
+  .hero { grid-template: "copy" auto "card" auto "map" minmax(14rem, 1fr) / minmax(0, 1fr); }
+  .hero-copy { padding-top: calc(var(--s-800) + var(--s-100)); }
+  .hero .card { margin-block: var(--s-300) 0; }
+}
+
+/* The map. The trail's box is .art. The lines around it run far past the box and fade out before
+   they reach the words. */
+@property --open { syntax: "<percentage>"; inherits: false; initial-value: 40%; }
+.art::before { content: ""; position: absolute; left: -100%; top: 50%; translate: 0 -57.14%; width: 350%; height: max(350%, 45rem); background: url("map.svg") center / 100% 100% no-repeat; mask-image: radial-gradient(ellipse var(--open) var(--open) at 42.86% 57.14%, #000 45%, transparent); }
+.art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--white); }
+.trail, .trail-lit { vector-effect: non-scaling-stroke; stroke-width: 2; stroke-linecap: round; }
+.trail { stroke-dasharray: 1 8; }
+.art .lit-trail { stroke: var(--fern); clip-path: inset(-50% 100% -50% 0); transition: clip-path var(--quick) var(--curve); }
+.trail-lit { stroke-width: 4; }
+.stop { position: absolute; }
+.stop i { position: absolute; translate: -50% -50%; width: 1.25rem; height: 1.25rem; background: var(--field); border: 2px solid var(--white); border-radius: 50%; transition: background-color var(--quick) var(--curve), border-color var(--quick) var(--curve); }
+.stop b { position: absolute; top: var(--s-100); translate: -50% 0; padding: var(--s-25) var(--s-75); white-space: nowrap; font-weight: inherit; background: var(--field); border-radius: var(--s-50); }
+.reported .lit-trail { clip-path: inset(-50% 0 -50% 0); transition-duration: calc(2 * var(--slow)); transition-delay: var(--quick); }
+.reported .stop:nth-of-type(-n + 2) i { background: var(--fern); border-color: var(--fern); }
+.reported .stop:nth-of-type(2) i { transition-delay: var(--slow); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .art::before, .window .art::before { animation: open calc(2 * var(--slow)) var(--curve) backwards; }
+  .hero .stop { animation: arrive var(--slow) var(--curve) backwards; animation-delay: calc(200ms + 120ms * var(--i)); }
+}
+@keyframes open { from { --open: 4%; } }
+@keyframes arrive { from { opacity: 0; } }
+
+/* Where a report goes: three stops on one line */
+.route { display: grid; gap: var(--s-500) var(--s-400); margin-top: var(--s-600); counter-reset: stop; }
+.route li { position: relative; display: grid; gap: var(--s-75); align-content: start; counter-increment: stop; }
+.route li::before { content: counter(stop); position: relative; z-index: 1; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: var(--s-100); font-weight: 600; color: var(--white); background: var(--brand); border-radius: 50%; transition: background-color var(--move) var(--curve) var(--at), color var(--move) var(--curve) var(--at); }
+.route li > p:not(.slip) { max-width: 46ch; color: var(--soft); }
+.route .slip { margin-top: var(--s-100); }
+.route dl.slip { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-50) var(--s-300); }
+@media (min-width: 56rem) {
+  /* The stops stand on a strip of the map */
+  .route { grid-template: clamp(9rem, 26svh, 15rem) repeat(3, auto) / repeat(3, minmax(0, 1fr)); row-gap: 0; }
+  .route::before { content: ""; grid-area: 1 / 1 / 2 / -1; background: url("map.svg") 60% 58% / 260% 420% no-repeat var(--field); border-radius: var(--r-lg); }
+  .route li { grid-row: 1 / span 4; grid-template-rows: subgrid; row-gap: var(--s-75); }
+  .route li:nth-child(1) { grid-column: 1; } .route li:nth-child(2) { grid-column: 2; } .route li:nth-child(3) { grid-column: 3; }
+  .route li::before { align-self: center; margin: 0 0 0 var(--s-300); color: var(--ink); background: var(--fern); }
+  .route li:last-child::before, .route .wait::before { color: var(--white); background: var(--field); box-shadow: inset 0 0 0 2px var(--white); }
+  .route h3 { margin-top: var(--s-200); }
+  .route li:not(:last-child)::after { content: ""; position: absolute; top: calc(clamp(9rem, 26svh, 15rem) / 2 - 2px); left: calc(var(--s-300) + 3.25rem); right: calc(-1 * var(--s-400) - var(--s-100)); border-top: 4px dotted var(--white); transform-origin: left; transition: transform var(--slow) var(--curve) calc(var(--at) + 100ms); }
+  .route li:first-child::after { border-top-style: solid; border-color: var(--fern); }
+}
+.route .slip { transition: opacity var(--move) var(--curve) calc(var(--at) + 100ms), transform var(--move) var(--curve) calc(var(--at) + 100ms); }
+.route .wait::after { transform: scaleX(0); }
+.route .wait .slip { opacity: 0; transform: translateY(var(--s-75)); }
+
+.closing .art { position: absolute; left: 55%; width: 38%; top: 28%; height: 48%; }
+.window .art { margin: var(--s-300) max(var(--s-300), 50% - 20rem) var(--s-500); }
+@media (forced-colors: active) { .stop i { border-color: CanvasText; } }
+@media print { .art { display: none; } }

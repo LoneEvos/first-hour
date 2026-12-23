@@ -1,0 +1,77 @@
+/* Pennyreed. The one texture is a coin seen from its edge. Ridged copper is money that is still
+   there, and smooth is money that is gone. Copper is used for nothing but that and the buttons. */
+:root {
+  --field: #e4eaed;
+  --on-field: #17191a;
+  --headline: linear-gradient(90deg, #000000, #595959);
+  --brand: #8c3b16;
+  --brand-raised: #a34a20;
+  --ink: #17191a;
+  --soft: #50585c;
+  --control: #7f888c;
+  --line: #d3dade;
+  --paper: #f1f4f5;
+  --wash: #f9e1d5;
+  --hover: rgb(140 59 22 / .1);
+}
+.mark .turns { stroke: #eeb08c; stroke-width: 1.5; }
+.brand:hover .turns { transform: scaleX(.86); }
+
+/* The words across the top, the form under them in one line, and both resting on the coin */
+.hero { grid-template: "copy" auto "card" auto "rest" minmax(4rem, 1fr) / minmax(0, 1fr); padding-inline: max(var(--gutter), 50% - 55rem); }
+.hero-copy { grid-area: copy; display: grid; gap: var(--s-300) var(--s-700); padding-top: calc(var(--s-900) + var(--s-300)); }
+@media (min-width: 56.01rem) and (min-aspect-ratio: 1/1) { .hero-copy { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; } }
+.hero .card { grid-area: card; margin-top: var(--s-500); }
+.hero .art { grid-row: 2 / -1; grid-column: 1; margin-top: var(--s-800); margin-inline: calc(-.5 * var(--gutter)); }
+.missing .art { grid-row: 2 / -1; }
+@media (max-width: 64rem) { .hero-copy { padding-top: var(--s-900); } }
+@media (max-height: 46rem) and (min-width: 56.01rem) and (min-aspect-ratio: 1/1) {
+  .hero { grid-template-rows: auto auto minmax(4rem, 1fr); }
+  .hero-copy { padding-top: calc(var(--s-800) + var(--s-100)); }
+  .hero .card { margin-top: var(--s-300); }
+}
+@media (max-width: 56rem) {
+  .hero { grid-template-rows: auto auto minmax(9rem, 1fr); }
+  .hero-copy { padding-top: calc(var(--s-800) + var(--s-100)); }
+  .hero .card { margin-top: var(--s-300); }
+}
+
+/* The coin */
+.coin { display: block; width: 100%; height: 100%; border-radius: var(--s-50); }
+/* Plain class names: a rule with a parent in it doesn't reach the copies that <use> makes. */
+.groove { fill: #6e2c0f; }
+.shine { fill: #eeb08c; }
+.t1 { fill: #d17a4a; } .t2 { fill: #bd6435; } .t3 { fill: #a34f25; } .t4 { fill: #8c3b16; }
+.s1 { fill: #c6d0d4; } .s2 { fill: #b5c1c6; } .s3 { fill: #a5b2b8; } .s4 { fill: #95a3aa; }
+.coin use { transition: opacity var(--quick) var(--curve); }
+.coin .gone { opacity: 0; transition: opacity var(--move) var(--curve) calc(var(--at, 0ms) + 12ms * (72 - var(--i))); }
+/* A stack, a little out of line, that runs off the bottom of the screen */
+.stack { display: grid; }
+.stack .coin:nth-child(4n + 1) { translate: -.6%; } .stack .coin:nth-child(4n + 2) { translate: .7%; } .stack .coin:nth-child(4n + 3) { translate: -.2%; } .stack .coin:nth-child(4n) { translate: .9%; }
+.art .stack { position: absolute; inset: 0; grid-auto-rows: minmax(clamp(5rem, 14svh, 8.5rem), 1fr); clip-path: inset(0 -5vw); overflow: visible; }
+.left, .lost { position: absolute; bottom: var(--s-300); padding: var(--s-75) var(--s-100); color: var(--ink); background: var(--white); border-radius: var(--r-md); font-variant-numeric: tabular-nums; transition: opacity var(--move) var(--curve) var(--slow); }
+.left { left: calc(.5 * var(--gutter)); }
+.lost { right: calc(.5 * var(--gutter)); }
+.left:empty, .lost:empty { opacity: 0; transition: none; }
+
+/* What can happen: the same coin, small */
+.outcomes { display: grid; gap: var(--s-600) var(--s-400); margin-top: var(--s-600); }
+.outcomes li { display: grid; gap: var(--s-75); align-content: start; justify-items: start; }
+.outcomes .stack { width: 98%; margin: 0 1% var(--s-200); }
+.outcomes .coin { height: clamp(3.5rem, 9svh, 6rem); }
+.outcomes .gone { transition-delay: calc(var(--at) + 15ms * (40 - var(--i))); }
+.outcomes .wait .gone { opacity: 1; transition: none; }
+.outcomes p { max-width: 46ch; color: var(--soft); }
+.outcomes .button { margin-top: var(--s-100); }
+@media (min-width: 44rem) {
+  .outcomes { grid-template: repeat(4, auto) / repeat(3, minmax(0, 1fr)); row-gap: 0; }
+  .outcomes li { grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--s-75); }
+}
+
+.closing .wrap { padding-bottom: calc(var(--s-900) + 10rem); }
+.closing .art { position: absolute; inset: auto 0 0; height: 10rem; }
+.closing .coin { border-radius: 0; }
+.window .art { overflow: clip; }
+.window .stack { left: -1%; right: -1%; grid-auto-rows: minmax(5rem, 1fr); }
+.window :is(.left, .lost) { bottom: var(--s-200); }
+@media print { .art, .coin { display: none; } }

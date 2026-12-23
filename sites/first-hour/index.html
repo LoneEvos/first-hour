@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: {{CSP_LOCAL}}; frame-src 'self' {{CSP_FRAMES}}; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>First Hour: who to contact after a scam</title>
+  <meta name="description" content="Sent money to a scammer? See who to contact first, what to say, and keep your reports in one place. Free.">
+  <meta name="theme-color" content="#131209">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sent money to a scammer? Start with one call.">
+  <meta property="og:description" content="See who to contact first and what to say. Free, and it works without AI.">
+  <meta property="og:url" content="{{FIRST_HOUR_ORIGIN}}/">
+  <meta property="og:image" content="{{FIRST_HOUR_ORIGIN}}/og.png">
+  <meta property="og:image:alt" content="First Hour. Sent money to a scammer? Start with one call.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="dial.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/shell.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip button button-md" href="#methods">Skip to the first question</a>
+  <p class="danger body-6">In danger right now? Call <a href="tel:911">911</a>. Thinking about harming yourself? Call or text <a href="tel:988">988</a>.</p>
+
+  <header class="site-header">
+    <nav class="bar" aria-label="Main">
+      <a class="brand title-3" href="./">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16V4a12 12 0 1 0 6 1.608z"/><path class="wedge" d="M16 16V4a12 12 0 0 1 6 1.608z"/></svg>
+        First Hour
+      </a>
+      <ul class="bar-links title-4">
+        <li class="pitch"><a href="#how">How it works</a></li>
+        <li><a href="#assistant">The guide</a></li>
+        <li><a href="#second">The second scam</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+      <a class="button button-sm" data-start href="#methods">Pick how you paid</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    </nav>
+    <div id="menu" class="menu" inert>
+      <ul class="heading-4">
+        <li class="pitch"><a href="#how">How it works</a></li>
+        <li><a href="#assistant">The guide</a></li>
+        <li><a href="#second">The second scam</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="start-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="start-heading" class="heading-1">Sent money <br>to a scammer? <br>Start with one call.</h1>
+          <p class="lead title-1">The company you paid with may still be able to stop it. Pick how you paid and we'll show you who to contact and what to say.</p>
+        </div>
+        <fieldset id="methods" class="directory">
+          <legend class="heading-6">How did you pay?</legend>
+          <noscript><p class="body-3">This page needs JavaScript. Without it, follow <a href="https://consumer.ftc.gov/articles/what-do-if-you-were-scammed">the FTC's steps</a>.</p></noscript>
+        </fieldset>
+        <div class="hero-proof body-5">
+          <p>Free, with no account. We're not a bank, the police or a recovery company. We never ask for money, passwords or your Social Security number.</p>
+          <p id="checked"></p>
+        </div>
+        <div class="hero-sky" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div id="plan" class="wrap plan" hidden>
+      <section aria-labelledby="steps-heading">
+        <h2 id="steps-heading" class="heading-3" tabindex="-1">Who to contact, in order</h2>
+        <div id="all-done" class="notice" hidden>
+          <h3 class="heading-5" tabindex="-1">You've been through the whole list</h3>
+          <p class="body-3">Keep a copy of your reference numbers for the calls that follow. If someone offers to get your money back for a fee, it's <a href="#second">the second scam</a>.</p>
+          <div class="buttons">
+            <button type="button" class="button button-md" data-save>Save a copy</button>
+            <button type="button" class="button button-md quiet" data-print>Print</button>
+          </div>
+        </div>
+        <ol id="steps" class="steps"></ol>
+        <p id="step-status" class="visually-hidden" role="status"></p>
+      </section>
+
+      <section class="facts" aria-labelledby="facts-heading">
+        <h2 id="facts-heading" class="heading-5">What happened</h2>
+        <p class="body-3">Fill in what you know. It goes into the words and forms for you, so you only type it once.</p>
+        <div class="field">
+          <label class="body-4" for="evidence">Paste the receipt or the scammer's messages</label>
+          <textarea id="evidence" class="body-3" rows="4" placeholder="We'll look for the amount, date and names. Nothing is sent."></textarea>
+          <p id="evidence-status" class="hint caption-1" role="status"></p>
+        </div>
+        <form id="facts-form" novalidate></form>
+        <dl class="answers"></dl>
+        <details class="keep">
+          <summary class="body-1">Save, print or clear this case <svg class="icon caret" aria-hidden="true"><use href="icons.svg#caret-down"/></svg></summary>
+          <div class="keep-body">
+            <p class="body-6">Your case stays in this browser tab and is gone when you close it, unless you keep it.</p>
+            <label class="check body-5"><input type="checkbox" id="keep-local"> Keep it on this device</label>
+            <div class="buttons">
+              <button type="button" class="button button-md quiet" data-save>Save a copy</button>
+              <button type="button" class="button button-md quiet" data-print>Print</button>
+              <button type="button" id="clear" class="button button-md text">Clear everything</button>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <section id="how" class="wrap how pitch" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="heading-2">What happens after you pick</h2>
+      <ol class="how-steps">
+        <li>
+          <div>
+            <h3 class="heading-5">You see who to call first</h3>
+            <p class="body-3">It depends on how you paid, because that company may still be able to stop the money. You also see where to find its real number.</p>
+          </div>
+          <figure class="sample" aria-label="Example: paid by gift card">
+            <p class="sample-row picked title-3"><svg class="icon" aria-hidden="true"><use href="icons.svg#gift"/></svg>Gift card<svg class="icon end" aria-hidden="true"><use href="icons.svg#check"/></svg></p>
+            <p class="sample-answer"><span class="caption-1">Contact first</span><span class="heading-6">The company that issued the gift card</span><span class="body-6">Use the number on the back of the gift card.</span></p>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3 class="heading-5">You read the words out loud</h3>
+            <p class="body-3">Short lines, in order, with your amount and date already filled in. Tap a line once you've said it, so you never lose your place.</p>
+          </div>
+          <figure class="sample script" aria-label="Example: words for a call to a bank">
+            <p class="heading-6 said">I was tricked into sending money to a scammer. I need your fraud team.</p>
+            <p class="heading-6">I sent <mark>$1,800.00</mark> on <mark>December 20 at 9:20&nbsp;PM</mark> to <mark>Dana Whitlock</mark>.</p>
+            <p class="heading-6">Please try to reverse the payment and refund me.</p>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3 class="heading-5">You keep every case number</h3>
+            <p class="body-3">Who you spoke with, the number they gave you and what comes next stay in one list. Save it or print it for tomorrow's calls.</p>
+          </div>
+          <figure class="sample" aria-label="Example: a case with one step done">
+            <p class="sample-row"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg><span><span class="title-3">Your bank or credit union</span><span class="caption-2">Done, reference FB-48213</span></span></p>
+            <p class="sample-row next"><span class="count title-3">2</span><span><span class="title-3">The bank or app that got the money</span><span class="caption-2">Do this now</span></span></p>
+            <p class="sample-row"><span class="count title-3">3</span><span><span class="title-3">FBI Internet Crime Complaint Center</span><span class="caption-2">Your answers are ready to copy</span></span></p>
+          </figure>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap tagline pitch" aria-label="Why First Hour">
+      <p class="heading-2" data-reveal>Ten articles tell you ten things. First Hour tells you one: who to call right now, and what to say when they answer.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <div class="assistant-intro">
+          <div>
+            <h2 id="assistant-heading" class="heading-2">Ask the guide</h2>
+            <p class="title-2">The guide can explain a step, read what you pasted, and ask a company's own agent to hold your money. You approve every contact first.</p>
+            <p class="body-3"><strong>You don't need it to use the steps above.</strong> It uses an AI provider you choose, with your own key. Your chat messages and the facts you confirmed go to that provider. Emails, phone numbers and long numbers in pasted text are hidden from it.</p>
+          </div>
+          <div class="demo">
+            <h3 class="heading-6">Try it with a sample case</h3>
+            <p class="body-3">No real bank has an agent we can ask yet, so we made up two companies to show how it works: <a id="bank-link" href="{{BANK_ORIGIN}}/">Fernhollow Bank</a> and <a id="app-link" href="{{APP_ORIGIN}}/">Pennyreed</a>. They are not real, and no money moves. Load it, then come back here to ask them.</p>
+            <button type="button" id="sample" class="button button-md">Load the sample case</button>
+          </div>
+        </div>
+        <p id="assistant-status" class="body-5" role="status">Connecting the guide… If this message stays, it could not load. The steps above still work.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="settings"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="second" class="second" aria-labelledby="second-heading">
+      <div class="wrap second-grid">
+        <div>
+          <h2 id="second-heading" class="heading-2">Watch for the second scam</h2>
+          <p class="title-2">Scammers sell lists of people who have already paid. Someone may offer to get your money back.</p>
+          <p class="body-3"><a href="https://consumer.ftc.gov/articles/refund-and-recovery-scams">Read the FTC's warning</a></p>
+        </div>
+        <div>
+          <h3 class="body-3">It is another scam if they:</h3>
+          <ul class="title-1">
+            <li>ask for any fee, tax or deposit first</li>
+            <li>contacted you out of the blue, even if they say they're from the government or a law firm</li>
+            <li>offer to file your reports for you</li>
+            <li>ask for your bank details or Social Security number to "send the refund"</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" class="wrap questions" aria-labelledby="questions-heading">
+      <h2 id="questions-heading" class="heading-2">Questions people ask</h2>
+      <div class="faq">
+        <details name="questions"><summary class="title-1">Will I get my money back? <svg class="icon caret" aria-hidden="true"><use href="icons.svg#caret-down"/></svg></summary><p class="body-3">Sometimes. The company you paid with may still be able to stop or reverse the payment, so ask them to try. Nobody can promise it, and we won't guess your chances.</p></details>
+        <details name="questions"><summary class="title-1">It has been longer than an hour. Is it too late? <svg class="icon caret" aria-hidden="true"><use href="icons.svg#caret-down"/></svg></summary><p class="body-3">Call anyway. Sooner is better, but the name isn't a cutoff. The steps and the words are the same.</p></details>
+        <details name="questions"><summary class="title-1">Should I go to the police first? <svg class="icon caret" aria-hidden="true"><use href="icons.svg#caret-down"/></svg></summary><p class="body-3">Contact the company you paid with first, because it may still be able to stop the money. Police come later in the list, and we give you the words for that call too. If you are in danger, call 911 now.</p></details>
+        <details name="questions"><summary class="title-1">Are you a recovery service? <svg class="icon caret" aria-hidden="true"><use href="icons.svg#caret-down"/></svg></summary><p class="body-3">No. We never charge you, call anyone for you or send a report for you. The FTC warns that recovery scammers offer to file your paperwork and then ask for a fee.</p></details>
+        <details name="questions"><summary class="title-1">Where does what I type go? <svg class="icon caret" aria-hidden="true"><use href="icons.svg#caret-down"/></svg></summary><p class="body-3">It stays in your browser. We run no server that stores it. If you choose to use the guide, your chat and the facts you confirmed go to the AI provider you picked. <a href="privacy.html">Read the privacy page</a>.</p></details>
+        <details name="questions"><summary class="title-1">Do I need AI for this? <svg class="icon caret" aria-hidden="true"><use href="icons.svg#caret-down"/></svg></summary><p class="body-3">No. The steps, the words and the form answers all work without it. The guide is optional and uses your own key, which your provider may charge for.</p></details>
+        <details name="questions"><summary class="title-1">I'm helping someone else. Can I use it? <svg class="icon caret" aria-hidden="true"><use href="icons.svg#caret-down"/></svg></summary><p class="body-3">Yes. Fill in what happened to them and sit with them while they call. The FBI form also lets you report for another person.</p></details>
+        <details name="questions"><summary class="title-1">Does it work outside the United States? <svg class="icon caret" aria-hidden="true"><use href="icons.svg#caret-down"/></svg></summary><p class="body-3">Not yet. The official forms and sources here are for the United States.</p></details>
+      </div>
+    </section>
+
+    <section class="closing pitch" aria-labelledby="closing-heading">
+      <div class="wrap">
+        <h2 id="closing-heading" class="heading-1">Start with <br>one call.</h2>
+        <p class="title-1">Free, with no account. It works without AI.</p>
+        <a class="button button-lg" data-start href="#methods">Pick how you paid</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer body-6">
+    <p>First Hour helps you prepare. You make the calls and send the reports. It can't promise you'll get money back, and it isn't legal advice.</p>
+    <p id="sources"></p>
+    <ul>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
