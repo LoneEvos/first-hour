@@ -8,7 +8,7 @@ export default ({ SAMPLES, findPayment, decide }, { APP_ORIGIN }) => {
     THEME: "#11402b",
     CTA: "Report a payment",
     HEADLINE: "Tricked into a payment? <br>We'll ask for it back.",
-    LEAD: "Report it here and we ask the company that got your money to return it. They decide, so it isn't a refund yet.",
+    LEAD: "If you paid from a Fernhollow account, report it here. We ask the company that got your money to return it. They decide, so it isn't a refund yet.",
     WHAT_LINK: "Where it goes",
     WHAT_HEADING: "Where your report goes",
     WHAT: `<ol class="route">

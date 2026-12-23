@@ -149,6 +149,7 @@ details[open] > summary > .caret { transform: rotate(180deg); }
 #try-hint { margin-top: var(--s-50); }
 .tries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-75); }
 .try { display: grid; align-content: center; min-height: 3.25rem; padding: var(--s-50) var(--s-100); font-family: inherit; text-align: left; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--paper); border: 0; border-radius: var(--r-md); cursor: pointer; transition: background-color var(--quick) var(--curve), transform var(--quick) var(--curve); }
+@media (max-width: 22rem) { .try { padding-inline: var(--s-75); white-space: nowrap; } }
 .try:hover { background: var(--wash); }
 .try:active { transform: scale(.98); }
 .try:focus-visible { border-radius: var(--r-md); }
